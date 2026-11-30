@@ -3,8 +3,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>El último secreto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El último secreto 3.0</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -13,10 +13,10 @@ body{
 }
 header{
  text-align:center;background:#191c29;
- padding:20px;border-bottom:2px solid #a68b55;
+ padding:22px;border-bottom:2px solid #a68b55;
 }
-h1{color:#d6b66e;letter-spacing:3px}
-h2,h3{color:#d6b66e}
+h1,h2,h3{color:#d6b66e}
+h1{letter-spacing:4px}
 main{max-width:950px;margin:auto;padding:16px}
 .panel{
  background:#1b1e2b;border:1px solid #464353;
@@ -28,25 +28,60 @@ button{
  cursor:pointer;font-weight:bold;
 }
 button:hover{background:#e2c47d}
-button:disabled{opacity:.35;cursor:not-allowed}
-.room{
- background:#282c3a;color:white;
- border:1px solid #a68b55;
-}
+button:disabled{opacity:.4}
+.room{background:#292d3b;color:white}
 .room.active{background:#a68b55;color:#111}
 .character,.object{
- display:flex;justify-content:space-between;
- align-items:center;gap:10px;
+ display:flex;align-items:center;gap:14px;
  background:#282c3a;padding:12px;
- margin:8px 0;border-radius:8px;
+ margin:10px 0;border-radius:9px;
 }
-.character button,.object button{flex-shrink:0}
+.character button,.object button{margin-left:auto}
+.portrait{
+ width:75px;height:85px;flex-shrink:0;
+ background:linear-gradient(145deg,#45475b,#171925);
+ border:2px solid #a68b55;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:42px;
+}
+.objectImage{
+ width:90px;height:85px;flex-shrink:0;
+ background:linear-gradient(145deg,#424253,#171925);
+ border:1px solid #a68b55;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;
+}
+.info{flex:1}
 small{color:#bbb}
-#message{line-height:1.7;min-height:65px}
-#catalog li{margin:10px 0;line-height:1.5}
-.tag{color:#a9d8a1;font-size:12px}
 .tabs{display:flex;flex-wrap:wrap}
-.hidden{display:none}
+.hidden{display:none!important}
+#message{line-height:1.7;min-height:45px}
+#catalog p{line-height:1.6}
+.modal{
+ position:fixed;inset:0;background:#000d;
+ display:flex;align-items:center;justify-content:center;
+ z-index:10;padding:15px;
+}
+.modalContent{
+ background:#1b1e2b;border:2px solid #a68b55;
+ border-radius:15px;padding:22px;
+ width:100%;max-width:530px;
+ max-height:90vh;overflow:auto;text-align:center;
+}
+.bigImage{
+ height:180px;background:linear-gradient(145deg,#414457,#171925);
+ border-radius:12px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:100px;margin:15px 0;
+ border:1px solid #a68b55;
+}
+.dialogue{
+ background:#292d3b;border-radius:10px;
+ padding:15px;line-height:1.7;margin:15px 0;
+ text-align:left;
+}
+.question{display:block;width:100%;text-align:left}
+.tag{color:#b9dba8}
 footer{text-align:center;color:#888;padding:20px}
 </style>
 </head>
@@ -54,8 +89,8 @@ footer{text-align:center;color:#888;padding:20px}
 
 <header>
 <h1>EL ÚLTIMO SECRETO</h1>
-<p>Una investigación en la mansión Blackwood</p>
-<small>CAPÍTULO 1 · LA MUERTE DE EDWARD</small>
+<p>La mansión Blackwood</p>
+<small>CAPÍTULO 1 · UNA MUERTE MISTERIOSA</small>
 </header>
 
 <main>
@@ -63,67 +98,57 @@ footer{text-align:center;color:#888;padding:20px}
 <div class="panel" id="intro">
 <h2>Una noche de tormenta...</h2>
 <p>
-Son las 23:47. Una tormenta azota la mansión Blackwood.
-Edward Blackwood ha sido encontrado muerto en su despacho.
-La policía no podrá llegar hasta mañana.
+Son las 23:47. Edward Blackwood ha sido encontrado muerto
+en su despacho. La policía no podrá llegar hasta mañana.
 </p>
 <p>
 Cuatro personas permanecen en la mansión.
-Todas tienen secretos y alguna podría ser la asesina.
+Todos tienen secretos. Alguien está mintiendo.
 </p>
-<p><b>Tu misión:</b> explorar la mansión, hablar con los personajes,
-encontrar pruebas y descubrir la verdad.</p>
 <button onclick="startGame()">COMENZAR INVESTIGACIÓN</button>
 </div>
 
 <div id="game" class="hidden">
 
 <div class="panel">
-<h2>📍 Tu ubicación</h2>
-<h3 id="roomName">Despacho</h3>
+<h2>📍 Ubicación actual</h2>
+<h3 id="roomName"></h3>
 <p id="roomDescription"></p>
 </div>
 
 <div class="panel">
-<h2>🚪 Desplazarse por la mansión</h2>
+<h2>🚪 Explorar la mansión</h2>
 <div id="rooms"></div>
 </div>
 
 <div class="panel">
-<h2>👥 Personas presentes</h2>
-<p><small>Solo puedes hablar con las personas que están en esta habitación.</small></p>
+<h2>👥 Personas en esta habitación</h2>
 <div id="people"></div>
 </div>
 
 <div class="panel">
-<h2>🔎 Objetos de la habitación</h2>
-<p><small>Investiga los objetos para descubrir pistas.</small></p>
+<h2>🔎 Objetos que puedes investigar</h2>
 <div id="objects"></div>
 </div>
 
 <div class="panel">
-<h2>💬 Diario de investigación</h2>
-<p id="message">Explora la mansión para empezar.</p>
-</div>
-
-<div class="panel">
-<h2>📚 CATÁLOGO DE INVESTIGACIÓN</h2>
-<p>Todo lo que descubras quedará guardado aquí.</p>
-
-<div class="tabs">
+<h2>📚 Catálogo de investigación</h2>
 <button onclick="showCatalog('all')">Todo</button>
 <button onclick="showCatalog('people')">Personas</button>
 <button onclick="showCatalog('clues')">Pistas</button>
-</div>
-
 <div id="catalog">
 <p>Aún no has descubierto nada.</p>
 </div>
 </div>
 
 <div class="panel">
+<h2>💬 Diario del detective</h2>
+<p id="message">Comienza tu investigación.</p>
+</div>
+
+<div class="panel">
 <h2>⚖️ Resolver el caso</h2>
-<p>Cuando tengas suficientes pruebas, podrás acusar a alguien.</p>
+<p>¿Quién crees que asesinó a Edward?</p>
 <div id="accusations">
 <button onclick="accuse('Elena')">Elena</button>
 <button onclick="accuse('Marcos')">Marcos</button>
@@ -134,7 +159,7 @@ encontrar pruebas y descubrir la verdad.</p>
 
 </div>
 
-<div class="panel hidden" id="ending">
+<div id="ending" class="panel hidden">
 <h2 id="endingTitle"></h2>
 <p id="endingText"></p>
 <button onclick="location.reload()">VOLVER A JUGAR</button>
@@ -142,103 +167,164 @@ encontrar pruebas y descubrir la verdad.</p>
 
 </main>
 
-<footer>EL ÚLTIMO SECRETO · BLACKWOOD MANSION</footer>
+<!-- VENTANA DE OBJETOS -->
+
+<div id="objectModal" class="modal hidden">
+<div class="modalContent">
+<h2 id="objectTitle"></h2>
+<div class="bigImage" id="objectPicture"></div>
+<div class="dialogue" id="objectDescription"></div>
+<button onclick="closeModal('objectModal')">CERRAR</button>
+</div>
+</div>
+
+<!-- VENTANA DE PERSONAJES -->
+
+<div id="personModal" class="modal hidden">
+<div class="modalContent">
+<div class="bigImage" id="personPicture"></div>
+<h2 id="personName"></h2>
+<p id="personRole"></p>
+<div class="dialogue" id="personDialogue"></div>
+<h3>¿Qué quieres preguntarle?</h3>
+<div id="questions"></div>
+<button onclick="closeModal('personModal')">TERMINAR CONVERSACIÓN</button>
+</div>
+</div>
+
+<footer>BLACKWOOD MANSION · ARCHIVOS CONFIDENCIALES</footer>
 
 <script>
 
-const rooms = {
+// HABITACIONES
+
+const rooms={
 
 despacho:{
- name:"Despacho",
- description:"El despacho de Edward. Hay documentos por todas partes y un extraño olor en el aire.",
- people:["Victor"],
- objects:[
-  ["Vaso roto","Encuentras restos de una sustancia extraña en el vaso. Parece que alguien puso algo en la bebida."],
-  ["Botón dorado","Un botón dorado está debajo del escritorio. Parece pertenecer a una prenda elegante."],
-  ["Escritorio","Encuentras una nota: «Sofía, sé lo que has hecho. Mañana hablaremos»."]
- ]
+name:"Despacho",
+description:"El despacho de Edward. Papeles, muebles antiguos y una ventana abierta.",
+people:["Victor"],
+objects:[
+["Vaso roto","🥃","Encuentras restos de una sustancia extraña en el vaso. Alguien pudo haber puesto veneno en la bebida."],
+["Botón dorado","🟡","Un botón dorado debajo del escritorio. Parece pertenecer a un abrigo elegante."],
+["Escritorio","📜","Encuentras una nota dirigida a Sofía: «Sé lo que has hecho. Mañana hablaremos»."]
+]
 },
 
 cocina:{
- name:"Cocina",
- description:"Una cocina grande. Hay platos sucios y varios armarios abiertos.",
- people:["Elena"],
- objects:[
-  ["Frasco misterioso","Encuentras un frasco con restos de veneno. Alguien lo ha escondido entre los ingredientes."],
-  ["Taza de té","La taza tiene restos de una sustancia similar a la encontrada en el despacho."],
-  ["Reloj de cocina","El reloj está parado a las 23:15."]
- ]
+name:"Cocina",
+description:"Una cocina antigua. Hay platos sucios y varios armarios abiertos.",
+people:["Elena"],
+objects:[
+["Frasco misterioso","🧪","Encuentras un frasco con restos de veneno escondido detrás de unos ingredientes."],
+["Taza de té","☕","Hay restos de una sustancia sospechosa en el fondo de la taza."],
+["Reloj de cocina","🕰️","El reloj está detenido a las 23:15."]
+]
 },
 
 biblioteca:{
- name:"Biblioteca",
- description:"Una enorme biblioteca con cientos de libros. Algunos cajones están abiertos.",
- people:["Sofia"],
- objects:[
-  ["Carta de Edward","Edward escribió: «Mañana contaré toda la verdad sobre el dinero desaparecido»."],
-  ["Libro de cuentas","Hay movimientos bancarios sospechosos relacionados con una empresa."],
-  ["Teléfono","El teléfono muestra una llamada reciente a las 23:10."]
- ]
+name:"Biblioteca",
+description:"Una enorme biblioteca llena de libros, documentos y cajones.",
+people:["Sofia"],
+objects:[
+["Carta de Edward","✉️","Edward escribió: «Mañana contaré toda la verdad sobre el dinero desaparecido»."],
+["Libro de cuentas","📒","Hay transferencias sospechosas relacionadas con una cuenta de Sofía."],
+["Teléfono","☎️","El registro muestra una llamada a las 23:10."]
+]
 },
 
 jardin:{
- name:"Jardín",
- description:"La lluvia ha dejado el jardín lleno de barro. Hay huellas cerca de la ventana.",
- people:["Marcos"],
- objects:[
-  ["Huellas","Las huellas de barro parecen venir desde la ventana del despacho."],
-  ["Tela negra","Encuentras un trozo de tela negra enganchado en una rama."],
-  ["Cigarrillo","Hay un cigarrillo recién apagado junto al camino."]
- ]
+name:"Jardín",
+description:"La lluvia ha dejado el jardín lleno de barro. Hay huellas cerca de una ventana.",
+people:["Marcos"],
+objects:[
+["Huellas","👣","Las huellas vienen desde la ventana del despacho y parecen recientes."],
+["Tela negra","🧥","Un trozo de tela negra está enganchado en una rama."],
+["Cigarrillo","🚬","Hay un cigarrillo recién apagado junto al camino."]
+]
 },
 
 pasillo:{
- name:"Pasillo",
- description:"Un largo pasillo conecta las habitaciones. Un reloj antiguo preside la pared.",
- people:["Victor"],
- objects:[
-  ["Llave pequeña","Encuentras una llave que podría abrir un cajón del despacho."],
-  ["Reloj antiguo","El reloj se detuvo exactamente a las 23:15."],
-  ["Alfombra","Hay una pequeña mancha oscura en la alfombra."]
- ]
+name:"Pasillo",
+description:"Un pasillo oscuro conecta las habitaciones. Un reloj antiguo preside la pared.",
+people:["Victor"],
+objects:[
+["Llave pequeña","🗝️","Encuentras una llave pequeña. Tiene grabadas las iniciales E.B."],
+["Reloj antiguo","🕰️","El reloj se detuvo exactamente a las 23:15."],
+["Alfombra","🟥","Descubres una pequeña mancha oscura cerca de la puerta del despacho."]
+]
 }
 
 };
 
-const characters = {
+// PERSONAJES
+
+const characters={
 
 Elena:{
- role:"Esposa de Edward",
- description:"Estaba en la cocina cuando ocurrió el asesinato.",
- dialogue:"Edward y yo discutimos aquella noche. Quería dejarme fuera de su testamento. Pero yo estaba en mi habitación cuando murió. No sé nada del veneno."
+role:"Esposa de Edward",
+image:"👩🏻",
+description:"Una mujer elegante de unos cuarenta años.",
+questions:{
+where:"Estaba en mi habitación. Después fui a la cocina a buscar agua.",
+when:"Me retiré a mi habitación sobre las 22:45. Bajé de nuevo a las 23:20.",
+saw:"Vi a Víctor caminando por el pasillo, pero no sé adónde iba.",
+motive:"Edward y yo discutíamos por el testamento. No quería dejarme su fortuna."
+}
 },
 
 Marcos:{
- role:"Sobrino de Edward",
- description:"Tiene problemas económicos.",
- dialogue:"Estaba en el jardín fumando. Mi tío iba a cambiar su testamento y eso me perjudicaba. No voy a mentir: necesitaba su dinero, pero no lo maté."
+role:"Sobrino de Edward",
+image:"🧔🏻",
+description:"Un hombre joven con problemas económicos.",
+questions:{
+where:"Estaba en el jardín. Necesitaba fumar y despejarme.",
+when:"Salí aproximadamente a las 23:00 y volví sobre las 23:30.",
+saw:"Creo que vi a alguien entrar en la biblioteca, pero estaba demasiado oscuro.",
+motive:"Mi tío quería cambiar su testamento. Yo iba a perder mi herencia."
+}
 },
 
 Victor:{
- role:"Mayordomo",
- description:"Lleva veinte años trabajando para la familia.",
- dialogue:"Yo servía el té aquella noche. A las 23:00 me fui a la cocina. Escuché una puerta cerrarse, pero no vi quién era."
+role:"Mayordomo",
+image:"🧓🏻",
+description:"El mayordomo lleva veinte años trabajando para Edward.",
+questions:{
+where:"Estaba preparando el té en la cocina y después pasé por el despacho.",
+when:"Serví el té a las 22:30. A las 23:00 fui al pasillo.",
+saw:"Escuché una puerta cerrarse a las 23:15. No pude reconocer a nadie.",
+motive:"Edward era un buen señor. Nunca habría querido hacerle daño."
+}
 },
 
 Sofia:{
- role:"Socia de Edward",
- description:"Era la encargada de los negocios de Edward.",
- dialogue:"Estaba en la biblioteca hablando por teléfono. Edward y yo teníamos algunos desacuerdos económicos, pero nuestra relación profesional era buena. No sé por qué sospecharía de mí."
+role:"Socia de Edward",
+image:"👩🏼",
+description:"Una empresaria elegante que trabajaba con Edward.",
+questions:{
+where:"Estaba en la biblioteca hablando por teléfono. No salí de allí.",
+when:"Estuve hablando desde las 23:00 hasta las 23:20.",
+saw:"No vi a nadie. Estaba concentrada en mi llamada.",
+motive:"Edward y yo teníamos algunos desacuerdos económicos, pero nada importante."
+}
 }
 
+};
+
+const questionText={
+where:"¿Dónde estabas cuando ocurrió el asesinato?",
+when:"¿A qué hora estuviste allí?",
+saw:"¿Viste a alguien sospechoso?",
+motive:"¿Tenías algún motivo para hacerle daño a Edward?"
 };
 
 let currentRoom="despacho";
 let foundPeople=[];
 let foundClues=[];
-let catalogMode="all";
-let talked={};
 let discoveredObjects={};
+let questioned={};
+let catalogMode="all";
+let currentPerson=null;
 
 function startGame(){
  document.getElementById("intro").classList.add("hidden");
@@ -246,30 +332,25 @@ function startGame(){
  enterRoom("despacho");
 }
 
-function enterRoom(room){
- currentRoom=room;
- const data=rooms[room];
-
- document.getElementById("roomName").textContent=data.name;
- document.getElementById("roomDescription").textContent=data.description;
-
+function enterRoom(key){
+ currentRoom=key;
+ document.getElementById("roomName").textContent=rooms[key].name;
+ document.getElementById("roomDescription").textContent=rooms[key].description;
  renderRooms();
  renderPeople();
  renderObjects();
-
- say("Has entrado en "+data.name+". Examina los objetos y habla con las personas presentes.");
+ say("Has entrado en "+rooms[key].name+". Explora los objetos y habla con los personajes.");
 }
 
 function renderRooms(){
  const container=document.getElementById("rooms");
  container.innerHTML="";
-
  Object.keys(rooms).forEach(key=>{
-  const button=document.createElement("button");
-  button.className="room "+(key===currentRoom?"active":"");
-  button.textContent=rooms[key].name;
-  button.onclick=()=>enterRoom(key);
-  container.appendChild(button);
+  const b=document.createElement("button");
+  b.className="room "+(key===currentRoom?"active":"");
+  b.textContent=rooms[key].name;
+  b.onclick=()=>enterRoom(key);
+  container.appendChild(b);
  });
 }
 
@@ -278,24 +359,24 @@ function renderPeople(){
  container.innerHTML="";
  const people=rooms[currentRoom].people;
 
- if(people.length===0){
-  container.textContent="No hay nadie en esta habitación.";
-  return;
- }
-
  people.forEach(name=>{
+  const c=characters[name];
   const div=document.createElement("div");
   div.className="character";
 
-  const info=document.createElement("div");
-  info.innerHTML="<b>"+name+"</b><br><small>"+characters[name].role+"</small>";
+  div.innerHTML=`
+   <div class="portrait">${c.image}</div>
+   <div class="info">
+    <b>${name}</b><br>
+    <small>${c.role}</small>
+   </div>
+  `;
 
-  const button=document.createElement("button");
-  button.textContent=talked[name]?"Volver a hablar":"Hablar";
-  button.onclick=()=>talk(name);
+  const b=document.createElement("button");
+  b.textContent="INTERROGAR";
+  b.onclick=()=>openPerson(name);
 
-  div.appendChild(info);
-  div.appendChild(button);
+  div.appendChild(b);
   container.appendChild(div);
  });
 }
@@ -304,104 +385,195 @@ function renderObjects(){
  const container=document.getElementById("objects");
  container.innerHTML="";
 
- rooms[currentRoom].objects.forEach((object,index)=>{
-  const id=currentRoom+"_"+index;
+ rooms[currentRoom].objects.forEach((obj,i)=>{
+  const id=currentRoom+"_"+i;
   const div=document.createElement("div");
   div.className="object";
 
-  const info=document.createElement("div");
-  info.innerHTML="<b>"+object[0]+"</b><br><small>"+
-  (discoveredObjects[id]?"Ya has investigado este objeto.":"Todavía no investigado")+
-  "</small>";
+  div.innerHTML=`
+   <div class="objectImage">${obj[1]}</div>
+   <div class="info">
+    <b>${obj[0]}</b><br>
+    <small>${discoveredObjects[id]?"Pista descubierta":"Objeto sin investigar"}</small>
+   </div>
+  `;
 
-  const button=document.createElement("button");
-  button.textContent=discoveredObjects[id]?"Investigado":"Examinar";
-  button.disabled=!!discoveredObjects[id];
-  button.onclick=()=>investigate(id,object);
+  const b=document.createElement("button");
+  b.textContent=discoveredObjects[id]?"REVISAR":"INVESTIGAR";
+  b.onclick=()=>openObject(id,obj);
 
-  div.appendChild(info);
-  div.appendChild(button);
+  div.appendChild(b);
   container.appendChild(div);
  });
 }
 
-function talk(name){
+// INVESTIGAR OBJETOS
+
+function openObject(id,obj){
+ document.getElementById("objectTitle").textContent=obj[0];
+ document.getElementById("objectPicture").textContent=obj[1];
+
+ if(!discoveredObjects[id]){
+  discoveredObjects[id]=true;
+
+  foundClues.push({
+   name:obj[0],
+   image:obj[1],
+   description:obj[2],
+   room:rooms[currentRoom].name
+  });
+
+  document.getElementById("objectDescription").textContent=
+  "Has encontrado una nueva pista. "+obj[2];
+
+  say("Nueva pista descubierta: "+obj[0]+".");
+ }else{
+  document.getElementById("objectDescription").textContent=
+  "Ya habías investigado este objeto. "+obj[2];
+ }
+
+ updateCatalog();
+ renderObjects();
+ document.getElementById("objectModal").classList.remove("hidden");
+}
+
+// INTERROGATORIOS
+
+function openPerson(name){
+ currentPerson=name;
+ const c=characters[name];
+
+ document.getElementById("personPicture").textContent=c.image;
+ document.getElementById("personName").textContent=name;
+ document.getElementById("personRole").textContent=c.role;
+
  if(!foundPeople.includes(name)){
   foundPeople.push(name);
  }
 
- if(!talked[name]){
-  talked[name]=true;
-  say("Has conocido a "+name+", "+characters[name].role+". "+characters[name].dialogue);
- }else{
-  say(name+": Ya te he contado todo lo que sé. No tengo nada más que añadir.");
+ if(!questioned[name]){
+  questioned[name]=[];
  }
 
+ document.getElementById("personDialogue").textContent=
+ "Detective: Necesito hacerte algunas preguntas sobre la muerte de Edward.";
+
+ renderQuestions();
  updateCatalog();
- renderPeople();
+
+ document.getElementById("personModal").classList.remove("hidden");
 }
 
-function investigate(id,object){
- discoveredObjects[id]=true;
+function renderQuestions(){
+ const container=document.getElementById("questions");
+ container.innerHTML="";
 
- foundClues.push({
-  name:object[0],
-  description:object[1],
-  room:rooms[currentRoom].name
+ Object.keys(questionText).forEach(key=>{
+  const b=document.createElement("button");
+  b.className="question";
+  b.textContent=questionText[key];
+
+  if(questioned[currentPerson].includes(key)){
+   b.textContent="✓ "+questionText[key];
+  }
+
+  b.onclick=()=>askQuestion(key);
+  container.appendChild(b);
  });
+}
 
- say("🔎 HAS ENCONTRADO UNA PISTA: "+object[0]+". "+object[1]);
+function askQuestion(key){
+ const name=currentPerson;
+ const answer=characters[name].questions[key];
 
- renderObjects();
+ document.getElementById("personDialogue").textContent=
+ "DETECTIVE: "+questionText[key]+"\n\n"+
+ name+": "+answer;
+
+ if(!questioned[name].includes(key)){
+  questioned[name].push(key);
+
+  foundClues.push({
+   name:"Declaración de "+name,
+   image:characters[name].image,
+   description:questionText[key]+" "+answer,
+   room:rooms[currentRoom].name
+  });
+ }
+
+ renderQuestions();
+ updateCatalog();
+
+ say("Has interrogado a "+name+" sobre: "+questionText[key]);
+}
+
+// CATÁLOGO
+
+function showCatalog(mode){
+ catalogMode=mode;
  updateCatalog();
 }
 
 function updateCatalog(){
  const container=document.getElementById("catalog");
  container.innerHTML="";
-
- let hasContent=false;
+ let count=0;
 
  if(catalogMode==="all"||catalogMode==="people"){
   if(foundPeople.length){
-   hasContent=true;
-   const title=document.createElement("h3");
-   title.textContent="👥 PERSONAS DESCUBIERTAS";
-   container.appendChild(title);
+   const h=document.createElement("h3");
+   h.textContent="👥 PERSONAS CONOCIDAS";
+   container.appendChild(h);
 
    foundPeople.forEach(name=>{
-    const p=document.createElement("p");
-    p.innerHTML="<b>"+name+"</b> · "+characters[name].role+
-    "<br><small>"+characters[name].description+"</small>";
+    const c=characters[name];
+    const p=document.createElement("div");
+    p.className="character";
+    p.innerHTML=`
+     <div class="portrait">${c.image}</div>
+     <div class="info">
+      <b>${name}</b><br>
+      <small>${c.role}</small><br>
+      <small>${c.description}</small>
+     </div>`;
     container.appendChild(p);
+    count++;
    });
   }
  }
 
  if(catalogMode==="all"||catalogMode==="clues"){
   if(foundClues.length){
-   hasContent=true;
-   const title=document.createElement("h3");
-   title.textContent="🔎 PISTAS ENCONTRADAS";
-   container.appendChild(title);
+   const h=document.createElement("h3");
+   h.textContent="🔎 PISTAS ENCONTRADAS";
+   container.appendChild(h);
 
    foundClues.forEach(clue=>{
-    const p=document.createElement("p");
-    p.innerHTML="<b>"+clue.name+"</b> <span class='tag'>("+clue.room+")</span><br><small>"+clue.description+"</small>";
+    const p=document.createElement("div");
+    p.className="object";
+    p.innerHTML=`
+     <div class="objectImage">${clue.image}</div>
+     <div class="info">
+      <b>${clue.name}</b><br>
+      <small>${clue.room}</small><br>
+      <small>${clue.description}</small>
+     </div>`;
     container.appendChild(p);
+    count++;
    });
   }
  }
 
- if(!hasContent){
-  container.textContent="Todavía no has descubierto nada en esta categoría.";
+ if(count===0){
+  container.textContent="No hay descubrimientos en esta categoría.";
  }
 }
 
-function showCatalog(mode){
- catalogMode=mode;
- updateCatalog();
+function closeModal(id){
+ document.getElementById(id).classList.add("hidden");
 }
+
+// FINAL
 
 function say(text){
  document.getElementById("message").textContent=text;
@@ -411,21 +583,21 @@ function accuse(name){
  document.getElementById("game").classList.add("hidden");
  document.getElementById("ending").classList.remove("hidden");
 
- let title=document.getElementById("endingTitle");
- let text=document.getElementById("endingText");
+ const title=document.getElementById("endingTitle");
+ const text=document.getElementById("endingText");
 
  if(name==="Sofia" && foundClues.length>=5 && foundPeople.length>=3){
   title.textContent="🎉 ¡CASO RESUELTO!";
   text.textContent=
-  "¡Enhorabuena, detective! Has descubierto que Sofía asesinó a Edward. Edward había descubierto que Sofía robaba dinero de la empresa y pensaba denunciarla. Sofía utilizó veneno en el té y entró en el despacho para enfrentarse a Edward. Durante el crimen perdió un botón de su abrigo. Las pistas y sus contradicciones la delataron. ¡Has resuelto el misterio!";
+  "¡Enhorabuena, detective! Has descubierto que Sofía asesinó a Edward. Edward descubrió que ella robaba dinero de la empresa y pensaba denunciarla. Sofía utilizó veneno en el té. El botón dorado, la carta y las demás pruebas la delataron. Finalmente confesó el crimen.";
  }else if(name==="Sofia"){
-  title.textContent="⚠️ SOSPECHOSA CORRECTA, PERO...";
+  title.textContent="⚠️ SOSPECHOSA CORRECTA";
   text.textContent=
-  "Has señalado a Sofía, pero todavía no tienes suficientes pruebas. Necesitas encontrar al menos 5 pistas y conocer al menos a 3 personas para convencer a la policía. Vuelve a investigar.";
+  "Has acusado a Sofía, pero necesitas al menos cinco pistas y conocer a tres personas para convencer a la policía. Continúa investigando.";
  }else{
   title.textContent="❌ ACUSACIÓN EQUIVOCADA";
   text.textContent=
-  "Has acusado a "+name+", pero no era el culpable. El verdadero asesino era Sofía. No tenías suficientes pruebas para resolver el caso. ¡Puedes intentarlo de nuevo!";
+  "Has acusado a "+name+", pero no era el culpable. La verdadera asesina era Sofía. ¡Inténtalo de nuevo!";
  }
 }
 
