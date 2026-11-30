@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El último secreto</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#10121a;
+  color:#eee;
+  font-family:Georgia,serif;
+}
+header {
+  background:#191c29;
+  text-align:center;
+  padding:25px;
+  border-bottom:2px solid #a68b55;
+}
+h1 { color:#d6b66e; letter-spacing:4px; }
+h2 { color:#d6b66e; }
+main { max-width:850px; margin:auto; padding:20px; }
+.panel {
+  background:#1b1e2b;
+  border:1px solid #464353;
+  border-radius:12px;
+  padding:18px;
+  margin:15px 0;
+}
+button {
+  background:#a68b55;
+  color:#111;
+  border:0;
+  border-radius:7px;
+  padding:12px 17px;
+  margin:5px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover { background:#e2c47d; }
+button:disabled { opacity:.4; cursor:not-allowed; }
+.clue { color:#b9dba8; }
+.hidden { display:none; }
+#story { line-height:1.7; }
+#inventory { color:#b9dba8; }
+input {
+  padding:12px;
+  background:#292d3b;
+  color:white;
+  border:1px solid #a68b55;
+  border-radius:6px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>EL ÚLTIMO SECRETO</h1>
+  <p>Un misterio en la mansión Blackwood</p>
+</header>
+
+<main>
+<div class="panel" id="intro">
+  <h2>Una noche de tormenta...</h2>
+  <p>
+  Son las 23:47. Una tormenta azota la mansión Blackwood.
+  El millonario Edward Blackwood ha sido encontrado muerto
+  en su despacho. La policía no puede llegar hasta mañana.
+  </p>
+  <p>
+  Hay cuatro sospechosos dentro de la mansión.
+  Todos tienen un motivo. Todos esconden algo.
+  </p>
+  <p><b>Tu misión:</b> descubrir quién asesinó a Edward.
+  </p>
+  <button onclick="startGame()">COMENZAR INVESTIGACIÓN</button>
+</div>
+
+<div id="game" class="hidden">
+  <div class="panel">
+    <h2>📖 Diario del detective</h2>
+    <p id="story">Investiga la mansión.</p>
+  </div>
+
+  <div class="panel">
+    <h2>🏚️ Lugares para investigar</h2>
+    <button onclick="investigate('despacho')">Despacho</button>
+    <button onclick="investigate('cocina')">Cocina</button>
+    <button onclick="investigate('biblioteca')">Biblioteca</button>
+    <button onclick="investigate('jardin')">Jardín</button>
+    <button onclick="investigate('pasillo')">Pasillo</button>
+  </div>
+
+  <div class="panel">
+    <h2>🗣️ Interrogar sospechosos</h2>
+    <button onclick="interrogate('Elena')">Elena (esposa)</button>
+    <button onclick="interrogate('Marcos')">Marcos (sobrino)</button>
+    <button onclick="interrogate('Victor')">Víctor (mayordomo)</button>
+    <button onclick="interrogate('Sofia')">Sofía (socia)</button>
+  </div>
+
+  <div class="panel">
+    <h2>🔎 Pruebas encontradas</h2>
+    <ul id="inventory">
+      <li>Todavía no tienes pruebas.</li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2>⚖️ Acusar a alguien</h2>
+    <p>Cuando tengas suficientes pruebas, elige a tu sospechoso.</p>
+    <button onclick="accuse('Elena')">Acusar a Elena</button>
+    <button onclick="accuse('Marcos')">Acusar a Marcos</button>
+    <button onclick="accuse('Victor')">Acusar a Víctor</button>
+    <button onclick="accuse('Sofia')">Acusar a Sofía</button>
+  </div>
+</div>
+
+<div id="ending" class="panel hidden">
+  <h2 id="endingTitle"></h2>
+  <p id="endingText"></p>
+  <button onclick="location.reload()">VOLVER A JUGAR</button>
+</div>
+</main>
+
+<script>
+const clues = {
+  despacho: {
+    text:"Examinas el despacho. Encuentras un vaso roto, una ventana abierta y un botón dorado debajo del escritorio.",
+    items:["Botón dorado","Ventana abierta"]
+  },
+  cocina: {
+    text:"La cocinera asegura que preparó té a las 22:30. Encuentras un frasco de veneno escondido detrás de unos tarros.",
+    items:["Frasco de veneno"]
+  },
+  biblioteca: {
+    text:"Entre unos libros descubres una carta. Edward había escrito: «Mañana contaré toda la verdad sobre el dinero desaparecido».",
+    items:["Carta misteriosa"]
+  },
+  jardin: {
+    text:"El barro está removido junto a la ventana del despacho. Encuentras huellas de zapatos y un trozo de tela negra.",
+    items:["Huellas de barro","Tela negra"]
+  },
+  pasillo: {
+    text:"Un reloj de pared está detenido a las 23:15. Cerca encuentras una pequeña llave.",
+    items:["Llave pequeña"]
+  }
+};
+
+const people = {
+  Elena:"Estaba en mi habitación. Edward y yo discutíamos mucho, pero jamás le habría hecho daño. Por cierto, no he salido de mi cuarto.",
+  Marcos:"Estaba en el jardín fumando. Mi tío iba a cambiar su testamento y eso me perjudicaba.",
+  Victor:"Yo servía el té. A las 23:00 me fui a la cocina. No vi nada extraño.",
+  Sofia:"Estaba en la biblioteca hablando por teléfono. Edward había descubierto un fraude en nuestra empresa."
+};
+
+let found = [];
+let questioned = [];
+
+function startGame(){
+  document.getElementById("intro").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+  say("La investigación ha comenzado. Explora cada habitación e interroga a todos.");
+}
+
+function say(text){
+  document.getElementById("story").textContent=text;
+}
+
+function investigate(place){
+  const data=clues[place];
+  let newItems=[];
+  data.items.forEach(item=>{
+    if(!found.includes(item)){
+      found.push(item);
+      newItems.push(item);
+    }
+  });
+  say(data.text + (newItems.length ? " Nueva prueba: "+newItems.join(", ") : " Ya habías examinado este lugar."));
+  updateInventory();
+}
+
+function updateInventory(){
+  const list=document.getElementById("inventory");
+  list.innerHTML="";
+  if(found.length===0){
+    list.innerHTML="<li>Todavía no tienes pruebas.</li>";
+    return;
+  }
+  found.forEach(item=>{
+    const li=document.createElement("li");
+    li.className="clue";
+    li.textContent="✓ "+item;
+    list.appendChild(li);
+  });
+}
+
+function interrogate(name){
+  if(questioned.includes(name)){
+    say(name+" ya te ha contado todo lo que sabe.");
+    return;
+  }
+  questioned.push(name);
+  say("INTERROGATORIO: "+name+". "+people[name]);
+  if(name==="Elena"){
+    found.push("Declaración de Elena");
+  }
+  if(name==="Marcos"){
+    found.push("Declaración de Marcos");
+  }
+  if(name==="Victor"){
+    found.push("Declaración de Víctor");
+  }
+  if(name==="Sofia"){
+    found.push("Declaración de Sofía");
+  }
+  updateInventory();
+}
+
+function accuse(name){
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("ending").classList.remove("hidden");
+
+  const correct="Sofia";
+  const hasEvidence=found.length>=4;
+
+  if(name===correct && hasEvidence){
+    document.getElementById("endingTitle").textContent="🎉 ¡CASO RESUELTO!";
+    document.getElementById("endingText").textContent=
+    "¡Enhorabuena, detective! Sofía asesinó a Edward. Había descubierto que ella robaba dinero de la empresa. El botón dorado pertenecía a su abrigo y las huellas y la tela negra la relacionaban con la ventana del despacho. El veneno fue utilizado para envenenar el té. Sofía confesó al verse acorralada. ¡Has resuelto el misterio!";
+  } else if(name===correct){
+    document.getElementById("endingTitle").textContent="⚠️ ¡Sospechosa correcta!";
+    document.getElementById("endingText").textContent=
+    "Has señalado a Sofía, pero no tienes suficientes pruebas. La policía no puede detenerla todavía. Debes investigar mejor.";
+  } else {
+    document.getElementById("endingTitle").textContent="❌ CASO SIN RESOLVER";
+    document.getElementById("endingText").textContent=
+    name+" no era el asesino. Has acusado a una persona inocente y el verdadero culpable ha escapado. La asesina era Sofía. ¡Inténtalo de nuevo!";
+  }
+}
+</script>
+</body>
+</html>
