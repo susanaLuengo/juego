@@ -4,87 +4,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El último secreto 3.0</title>
+<title>El último secreto - Blackwood Mansion</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#10121a;color:#eee;
+ margin:0;
+ background:#10121a;
+ color:#eee;
  font-family:Georgia,serif;
 }
+
 header{
- text-align:center;background:#191c29;
- padding:22px;border-bottom:2px solid #a68b55;
+ text-align:center;
+ background:#191c29;
+ padding:22px;
+ border-bottom:2px solid #a68b55;
 }
+
 h1,h2,h3{color:#d6b66e}
 h1{letter-spacing:4px}
+
 main{max-width:950px;margin:auto;padding:16px}
+
 .panel{
- background:#1b1e2b;border:1px solid #464353;
- border-radius:12px;padding:17px;margin:14px 0;
+ background:#1b1e2b;
+ border:1px solid #464353;
+ border-radius:12px;
+ padding:17px;
+ margin:14px 0;
 }
+
 button{
- background:#a68b55;color:#111;border:0;
- padding:11px 15px;margin:5px;border-radius:7px;
- cursor:pointer;font-weight:bold;
+ background:#a68b55;
+ color:#111;
+ border:0;
+ padding:11px 15px;
+ margin:5px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
 }
+
 button:hover{background:#e2c47d}
-button:disabled{opacity:.4}
+button:disabled{opacity:.4;cursor:not-allowed}
+
 .room{background:#292d3b;color:white}
 .room.active{background:#a68b55;color:#111}
+
 .character,.object{
- display:flex;align-items:center;gap:14px;
- background:#282c3a;padding:12px;
- margin:10px 0;border-radius:9px;
+ display:flex;
+ align-items:center;
+ gap:14px;
+ background:#282c3a;
+ padding:12px;
+ margin:10px 0;
+ border-radius:9px;
 }
+
 .character button,.object button{margin-left:auto}
+
 .portrait{
- width:75px;height:85px;flex-shrink:0;
+ width:85px;
+ height:95px;
+ flex-shrink:0;
  background:linear-gradient(145deg,#45475b,#171925);
- border:2px solid #a68b55;border-radius:10px;
- display:flex;align-items:center;justify-content:center;
- font-size:42px;
+ border:2px solid #a68b55;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:48px;
 }
+
 .objectImage{
- width:90px;height:85px;flex-shrink:0;
+ width:90px;
+ height:85px;
+ flex-shrink:0;
  background:linear-gradient(145deg,#424253,#171925);
- border:1px solid #a68b55;border-radius:10px;
- display:flex;align-items:center;justify-content:center;
+ border:1px solid #a68b55;
+ border-radius:10px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
  font-size:45px;
 }
+
 .info{flex:1}
 small{color:#bbb}
 .tabs{display:flex;flex-wrap:wrap}
 .hidden{display:none!important}
+
 #message{line-height:1.7;min-height:45px}
-#catalog p{line-height:1.6}
+
 .modal{
- position:fixed;inset:0;background:#000d;
- display:flex;align-items:center;justify-content:center;
- z-index:10;padding:15px;
+ position:fixed;
+ inset:0;
+ background:#000e;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+ padding:15px;
 }
+
 .modalContent{
- background:#1b1e2b;border:2px solid #a68b55;
- border-radius:15px;padding:22px;
- width:100%;max-width:530px;
- max-height:90vh;overflow:auto;text-align:center;
+ background:#1b1e2b;
+ border:2px solid #a68b55;
+ border-radius:15px;
+ padding:22px;
+ width:100%;
+ max-width:530px;
+ max-height:90vh;
+ overflow:auto;
+ text-align:center;
 }
+
 .bigImage{
- height:180px;background:linear-gradient(145deg,#414457,#171925);
- border-radius:12px;display:flex;
- align-items:center;justify-content:center;
- font-size:100px;margin:15px 0;
+ height:180px;
+ background:linear-gradient(145deg,#414457,#171925);
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:100px;
+ margin:15px 0;
  border:1px solid #a68b55;
 }
+
 .dialogue{
- background:#292d3b;border-radius:10px;
- padding:15px;line-height:1.7;margin:15px 0;
+ background:#292d3b;
+ border-radius:10px;
+ padding:15px;
+ line-height:1.7;
+ margin:15px 0;
+ text-align:left;
+ white-space:pre-line;
+}
+
+.question{
+ display:block;
+ width:100%;
  text-align:left;
 }
-.question{display:block;width:100%;text-align:left}
+
 .tag{color:#b9dba8}
 footer{text-align:center;color:#888;padding:20px}
+
+/* INTRODUCCIÓN */
+
+#intro{
+ text-align:center;
+ min-height:450px;
+ overflow:hidden;
+}
+
+.office{
+ background:linear-gradient(180deg,#171927,#30291f);
+ border:1px solid #806c48;
+ border-radius:12px;
+ padding:25px;
+ margin:20px 0;
+ min-height:230px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+.officeLamp{font-size:42px;margin-bottom:15px}
+
+.folder{
+ background:#b39a69;
+ color:#302515;
+ width:220px;
+ min-height:145px;
+ padding:20px;
+ border-radius:5px;
+ box-shadow:0 12px 25px #0009;
+ transform:translateY(-350px) rotate(-12deg);
+ opacity:0;
+}
+
+.folder h3{color:#302515;margin:8px 0}
+
+.folder.received{
+ animation:receiveFolder 1.5s ease-out forwards;
+}
+
+@keyframes receiveFolder{
+ 0%{
+  transform:translateY(-350px) rotate(-12deg);
+  opacity:0;
+ }
+ 65%{
+  transform:translateY(12px) rotate(3deg);
+  opacity:1;
+ }
+ 85%{
+  transform:translateY(-5px) rotate(-1deg);
+ }
+ 100%{
+  transform:translateY(0) rotate(0);
+  opacity:1;
+ }
+}
+
+.file{
+ background:#e5ddc8;
+ color:#28231b;
+ text-align:left;
+ padding:22px;
+ margin:20px auto;
+ max-width:570px;
+ border:1px solid #b5a98e;
+ box-shadow:0 10px 30px #0008;
+ transform:scaleY(0);
+ transform-origin:top;
+ opacity:0;
+}
+
+.file.open{animation:openFile 1s ease forwards}
+
+@keyframes openFile{
+ from{transform:scaleY(0);opacity:0}
+ to{transform:scaleY(1);opacity:1}
+}
+
+.file h2,.file h3{color:#4b3323}
+
+.newspaper{
+ border-top:3px double #333;
+ border-bottom:3px double #333;
+ padding:12px 5px;
+ text-align:center;
+ margin:15px 0;
+}
+
+.newspaper h2{
+ color:#171717;
+ font-size:25px;
+ margin:8px 0;
+}
+
+.file p{line-height:1.6}
+
+.stamp{
+ display:inline-block;
+ border:3px solid #922f2f;
+ color:#922f2f;
+ padding:6px 12px;
+ transform:rotate(-8deg);
+ font-weight:bold;
+ margin:12px;
+}
+
+#briefingButtons{margin:20px}
+
+#briefingButtons button{margin:8px}
+
+/* TRANSICIÓN A LA MANSIÓN */
+
+#travel{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:linear-gradient(#080b16,#202536,#080b16);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ overflow:hidden;
+}
+
+#travel h1{
+ font-size:clamp(25px,6vw,48px);
+ animation:fadeIn 2s forwards;
+}
+
+#travel p{
+ color:#ccc;
+ animation:fadeIn 3s forwards;
+}
+
+.mansion{
+ font-size:100px;
+ animation:approach 3s ease-in-out forwards;
+}
+
+@keyframes approach{
+ 0%{transform:scale(.3);opacity:0}
+ 50%{opacity:1}
+ 100%{transform:scale(1.3);opacity:1}
+}
+
+@keyframes fadeIn{
+ from{opacity:0}
+ to{opacity:1}
+}
+
+.rain{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ background-image:
+ repeating-linear-gradient(105deg,transparent 0px,transparent 15px,#ffffff20 16px,transparent 17px);
+ background-size:35px 70px;
+ animation:rainFall .35s linear infinite;
+}
+
+@keyframes rainFall{
+ from{background-position:0 0}
+ to{background-position:0 70px}
+}
+
+@media(max-width:550px){
+ .character,.object{flex-wrap:wrap}
+ .character button,.object button{margin-left:0}
+ .portrait{width:65px;height:75px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -95,18 +338,131 @@ footer{text-align:center;color:#888;padding:20px}
 
 <main>
 
+<!-- INTRODUCCIÓN -->
+
 <div class="panel" id="intro">
-<h2>Una noche de tormenta...</h2>
-<p>
-Son las 23:47. Edward Blackwood ha sido encontrado muerto
-en su despacho. La policía no podrá llegar hasta mañana.
+
+<h2>UNA NUEVA INVESTIGACIÓN</h2>
+
+<p id="introText">
+23:47 de la noche. Tu despacho está tranquilo.
+De repente, alguien llama a la puerta.
 </p>
-<p>
-Cuatro personas permanecen en la mansión.
-Todos tienen secretos. Alguien está mintiendo.
+
+<div class="office">
+
+<div class="officeLamp">🛋️ 🕯️</div>
+
+<p id="folderMessage">
+Un mensajero ha dejado algo sobre tu escritorio...
 </p>
-<button onclick="startGame()">COMENZAR INVESTIGACIÓN</button>
+
+<div class="folder" id="folder">
+<div style="font-size:35px">📁</div>
+<h3>EXPEDIENTE CONFIDENCIAL</h3>
+<p>POLICÍA · CASO 047-B</p>
+<small>ACCESO RESTRINGIDO</small>
 </div>
+
+</div>
+
+<div id="file" class="file">
+
+<div class="newspaper">
+<small>THE BLACKWOOD TIMES · EDICIÓN EXTRAORDINARIA</small>
+<h2>¡ASESINATO EN LA MANSIÓN BLACKWOOD!</h2>
+<p><b>El conocido empresario Edward Blackwood aparece muerto en su residencia.</b></p>
+</div>
+
+<h3>📄 INFORME POLICIAL</h3>
+
+<p><b>Víctima:</b> Edward Blackwood.</p>
+
+<p><b>Edad:</b> 62 años.</p>
+
+<p><b>Profesión:</b> Empresario millonario y propietario de varias compañías.</p>
+
+<p><b>Descripción:</b> Edward era un hombre poderoso y respetado en público, aunque sus negocios y su vida familiar estaban llenos de conflictos. Era propietario de la mansión Blackwood, donde vivía con su familia y sus empleados.</p>
+
+<hr>
+
+<h3>⚠️ LOS HECHOS</h3>
+
+<p>
+A las 23:47, el cuerpo de Edward Blackwood fue encontrado en su despacho. Según el informe inicial, pudo haber sido envenenado.
+</p>
+
+<p>
+La policía sospecha que el asesino se encontraba dentro de la mansión durante aquella noche.
+</p>
+
+<p>
+Una fuerte tormenta ha bloqueado los accesos a la propiedad. No será posible recibir ayuda hasta mañana.
+</p>
+
+<hr>
+
+<h3>👥 LOS CUATRO SOSPECHOSOS</h3>
+
+<p><b>Elena:</b> esposa de Edward. Existían conflictos relacionados con el testamento.</p>
+
+<p><b>Marcos:</b> sobrino de Edward. Tenía problemas económicos y esperaba recibir una herencia.</p>
+
+<p><b>Víctor:</b> mayordomo. Llevaba veinte años trabajando para la familia.</p>
+
+<p><b>Sofía:</b> socia empresarial de Edward. Había tenido desacuerdos económicos con él.</p>
+
+<div class="stamp">CONFIDENCIAL</div>
+
+<hr>
+
+<h3>🎯 TU MISIÓN</h3>
+
+<p>
+Has sido contratado como detective privado para investigar el asesinato.
+</p>
+
+<p>
+Debes recorrer la mansión, examinar objetos, interrogar a los sospechosos, encontrar contradicciones y reunir pruebas.
+</p>
+
+<p>
+No confíes en nadie. El culpable podría estar mintiendo.
+</p>
+
+<h3 style="text-align:center">
+¿ACEPTAS EL CASO, DETECTIVE?
+</h3>
+
+</div>
+
+<div id="briefingButtons">
+<button id="receiveButton" onclick="receiveFolder()">
+📩 RECIBIR EXPEDIENTE
+</button>
+
+<button id="openButton" class="hidden" onclick="openFile()">
+📂 ABRIR EXPEDIENTE
+</button>
+
+<button id="acceptButton" class="hidden" onclick="acceptCase()">
+🕵️ ACEPTAR EL CASO
+</button>
+</div>
+
+</div>
+
+<!-- TRANSICIÓN -->
+
+<div id="travel" class="hidden">
+<div class="rain"></div>
+<h1>CAMINO A LA MANSIÓN BLACKWOOD</h1>
+<div class="mansion">🏚️</div>
+<p>23:55 · Una tormenta azota la carretera...</p>
+<p>La investigación está a punto de comenzar.</p>
+</div>
+
+<!-- JUEGO -->
 
 <div id="game" class="hidden">
 
@@ -132,7 +488,7 @@ Todos tienen secretos. Alguien está mintiendo.
 </div>
 
 <div class="panel">
-<h2>📚 Catálogo de investigación</h2>
+<h2>📚 CATÁLOGO DE INVESTIGACIÓN</h2>
 <button onclick="showCatalog('all')">Todo</button>
 <button onclick="showCatalog('people')">Personas</button>
 <button onclick="showCatalog('clues')">Pistas</button>
@@ -147,7 +503,7 @@ Todos tienen secretos. Alguien está mintiendo.
 </div>
 
 <div class="panel">
-<h2>⚖️ Resolver el caso</h2>
+<h2>⚖️ RESOLVER EL CASO</h2>
 <p>¿Quién crees que asesinó a Edward?</p>
 <div id="accusations">
 <button onclick="accuse('Elena')">Elena</button>
@@ -159,6 +515,8 @@ Todos tienen secretos. Alguien está mintiendo.
 
 </div>
 
+<!-- FINAL -->
+
 <div id="ending" class="panel hidden">
 <h2 id="endingTitle"></h2>
 <p id="endingText"></p>
@@ -167,7 +525,7 @@ Todos tienen secretos. Alguien está mintiendo.
 
 </main>
 
-<!-- VENTANA DE OBJETOS -->
+<!-- VENTANA OBJETOS -->
 
 <div id="objectModal" class="modal hidden">
 <div class="modalContent">
@@ -178,7 +536,7 @@ Todos tienen secretos. Alguien está mintiendo.
 </div>
 </div>
 
-<!-- VENTANA DE PERSONAJES -->
+<!-- VENTANA PERSONAJES -->
 
 <div id="personModal" class="modal hidden">
 <div class="modalContent">
@@ -186,13 +544,15 @@ Todos tienen secretos. Alguien está mintiendo.
 <h2 id="personName"></h2>
 <p id="personRole"></p>
 <div class="dialogue" id="personDialogue"></div>
-<h3>¿Qué quieres preguntarle?</h3>
+<h3>¿QUÉ QUIERES PREGUNTARLE?</h3>
 <div id="questions"></div>
 <button onclick="closeModal('personModal')">TERMINAR CONVERSACIÓN</button>
 </div>
 </div>
 
-<footer>BLACKWOOD MANSION · ARCHIVOS CONFIDENCIALES</footer>
+<footer>
+BLACKWOOD MANSION · ARCHIVOS CONFIDENCIALES
+</footer>
 
 <script>
 
@@ -326,94 +686,183 @@ let questioned={};
 let catalogMode="all";
 let currentPerson=null;
 
-function startGame(){
- document.getElementById("intro").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- enterRoom("despacho");
+// INTRODUCCIÓN Y ANIMACIONES
+
+function receiveFolder(){
+
+ const folder=document.getElementById("folder");
+ const message=document.getElementById("folderMessage");
+
+ document.getElementById("receiveButton").disabled=true;
+
+ message.textContent=
+ "El mensajero deja el expediente sobre tu escritorio...";
+
+ folder.classList.remove("received");
+ void folder.offsetWidth;
+ folder.classList.add("received");
+
+ setTimeout(()=>{
+  message.textContent=
+  "El expediente confidencial ha llegado. Debes descubrir qué ocurrió.";
+
+  document.getElementById("openButton")
+  .classList.remove("hidden");
+
+ },1600);
 }
 
+function openFile(){
+
+ document.getElementById("file").classList.add("open");
+
+ document.getElementById("openButton")
+ .classList.add("hidden");
+
+ document.getElementById("introText").textContent=
+ "Abres la carpeta y empiezas a leer el informe policial...";
+
+ setTimeout(()=>{
+  document.getElementById("acceptButton")
+  .classList.remove("hidden");
+
+  document.getElementById("folderMessage").textContent=
+  "Ahora conoces el caso. Es hora de descubrir la verdad.";
+
+ },1200);
+}
+
+function acceptCase(){
+
+ document.getElementById("intro").classList.add("hidden");
+
+ const travel=document.getElementById("travel");
+ travel.classList.remove("hidden");
+
+ setTimeout(()=>{
+  travel.classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+
+  enterRoom("despacho");
+
+  say(
+  "23:55. Llegas a la mansión Blackwood. La tormenta sigue golpeando las ventanas. Tu investigación comienza ahora."
+  );
+
+ },3500);
+}
+
+// EXPLORAR HABITACIONES
+
 function enterRoom(key){
+
  currentRoom=key;
- document.getElementById("roomName").textContent=rooms[key].name;
- document.getElementById("roomDescription").textContent=rooms[key].description;
+
+ document.getElementById("roomName").textContent=
+ rooms[key].name;
+
+ document.getElementById("roomDescription").textContent=
+ rooms[key].description;
+
  renderRooms();
  renderPeople();
  renderObjects();
- say("Has entrado en "+rooms[key].name+". Explora los objetos y habla con los personajes.");
+
+ say("Has entrado en "+rooms[key].name+
+ ". Explora los objetos y habla con los personajes.");
 }
 
 function renderRooms(){
+
  const container=document.getElementById("rooms");
  container.innerHTML="";
+
  Object.keys(rooms).forEach(key=>{
+
   const b=document.createElement("button");
+
   b.className="room "+(key===currentRoom?"active":"");
   b.textContent=rooms[key].name;
   b.onclick=()=>enterRoom(key);
+
   container.appendChild(b);
  });
 }
 
+// PERSONAS
+
 function renderPeople(){
+
  const container=document.getElementById("people");
  container.innerHTML="";
+
  const people=rooms[currentRoom].people;
 
  people.forEach(name=>{
+
   const c=characters[name];
   const div=document.createElement("div");
+
   div.className="character";
 
-  div.innerHTML=`
-   <div class="portrait">${c.image}</div>
-   <div class="info">
-    <b>${name}</b><br>
-    <small>${c.role}</small>
-   </div>
-  `;
+  const portrait=document.createElement("div");
+  portrait.className="portrait";
+  portrait.textContent=c.image;
+
+  const info=document.createElement("div");
+  info.className="info";
+  info.innerHTML="<b>"+name+"</b><br><small>"+c.role+"</small>";
 
   const b=document.createElement("button");
   b.textContent="INTERROGAR";
   b.onclick=()=>openPerson(name);
 
-  div.appendChild(b);
+  div.append(portrait,info,b);
   container.appendChild(div);
  });
 }
 
+// OBJETOS
+
 function renderObjects(){
+
  const container=document.getElementById("objects");
  container.innerHTML="";
 
  rooms[currentRoom].objects.forEach((obj,i)=>{
+
   const id=currentRoom+"_"+i;
   const div=document.createElement("div");
+
   div.className="object";
 
-  div.innerHTML=`
-   <div class="objectImage">${obj[1]}</div>
-   <div class="info">
-    <b>${obj[0]}</b><br>
-    <small>${discoveredObjects[id]?"Pista descubierta":"Objeto sin investigar"}</small>
-   </div>
-  `;
+  const image=document.createElement("div");
+  image.className="objectImage";
+  image.textContent=obj[1];
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  info.innerHTML="<b>"+obj[0]+"</b><br><small>"+
+  (discoveredObjects[id]?"Pista descubierta":"Objeto sin investigar")+
+  "</small>";
 
   const b=document.createElement("button");
   b.textContent=discoveredObjects[id]?"REVISAR":"INVESTIGAR";
   b.onclick=()=>openObject(id,obj);
 
-  div.appendChild(b);
+  div.append(image,info,b);
   container.appendChild(div);
  });
 }
 
-// INVESTIGAR OBJETOS
-
 function openObject(id,obj){
+
  document.getElementById("objectTitle").textContent=obj[0];
  document.getElementById("objectPicture").textContent=obj[1];
 
  if(!discoveredObjects[id]){
+
   discoveredObjects[id]=true;
 
   foundClues.push({
@@ -424,28 +873,33 @@ function openObject(id,obj){
   });
 
   document.getElementById("objectDescription").textContent=
-  "Has encontrado una nueva pista. "+obj[2];
+  "Has encontrado una nueva pista.\n\n"+obj[2];
 
   say("Nueva pista descubierta: "+obj[0]+".");
+
  }else{
+
   document.getElementById("objectDescription").textContent=
-  "Ya habías investigado este objeto. "+obj[2];
+  "Ya habías investigado este objeto.\n\n"+obj[2];
  }
 
  updateCatalog();
  renderObjects();
+
  document.getElementById("objectModal").classList.remove("hidden");
 }
 
 // INTERROGATORIOS
 
 function openPerson(name){
+
  currentPerson=name;
  const c=characters[name];
 
  document.getElementById("personPicture").textContent=c.image;
  document.getElementById("personName").textContent=name;
- document.getElementById("personRole").textContent=c.role;
+ document.getElementById("personRole").textContent=
+ c.role+" · "+c.description;
 
  if(!foundPeople.includes(name)){
   foundPeople.push(name);
@@ -456,7 +910,8 @@ function openPerson(name){
  }
 
  document.getElementById("personDialogue").textContent=
- "Detective: Necesito hacerte algunas preguntas sobre la muerte de Edward.";
+ "DETECTIVE: Buenas noches. Estoy investigando la muerte de Edward. Necesito hacerte algunas preguntas.\n\n"+
+ name+": Por supuesto. ¿Qué quieres saber?";
 
  renderQuestions();
  updateCatalog();
@@ -465,12 +920,15 @@ function openPerson(name){
 }
 
 function renderQuestions(){
+
  const container=document.getElementById("questions");
  container.innerHTML="";
 
  Object.keys(questionText).forEach(key=>{
+
   const b=document.createElement("button");
   b.className="question";
+
   b.textContent=questionText[key];
 
   if(questioned[currentPerson].includes(key)){
@@ -478,11 +936,13 @@ function renderQuestions(){
   }
 
   b.onclick=()=>askQuestion(key);
+
   container.appendChild(b);
  });
 }
 
 function askQuestion(key){
+
  const name=currentPerson;
  const answer=characters[name].questions[key];
 
@@ -491,6 +951,7 @@ function askQuestion(key){
  name+": "+answer;
 
  if(!questioned[name].includes(key)){
+
   questioned[name].push(key);
 
   foundClues.push({
@@ -515,20 +976,27 @@ function showCatalog(mode){
 }
 
 function updateCatalog(){
+
  const container=document.getElementById("catalog");
  container.innerHTML="";
+
  let count=0;
 
  if(catalogMode==="all"||catalogMode==="people"){
+
   if(foundPeople.length){
+
    const h=document.createElement("h3");
    h.textContent="👥 PERSONAS CONOCIDAS";
    container.appendChild(h);
 
    foundPeople.forEach(name=>{
+
     const c=characters[name];
     const p=document.createElement("div");
+
     p.className="character";
+
     p.innerHTML=`
      <div class="portrait">${c.image}</div>
      <div class="info">
@@ -536,6 +1004,7 @@ function updateCatalog(){
       <small>${c.role}</small><br>
       <small>${c.description}</small>
      </div>`;
+
     container.appendChild(p);
     count++;
    });
@@ -543,14 +1012,18 @@ function updateCatalog(){
  }
 
  if(catalogMode==="all"||catalogMode==="clues"){
+
   if(foundClues.length){
+
    const h=document.createElement("h3");
    h.textContent="🔎 PISTAS ENCONTRADAS";
    container.appendChild(h);
 
    foundClues.forEach(clue=>{
+
     const p=document.createElement("div");
     p.className="object";
+
     p.innerHTML=`
      <div class="objectImage">${clue.image}</div>
      <div class="info">
@@ -558,6 +1031,7 @@ function updateCatalog(){
       <small>${clue.room}</small><br>
       <small>${clue.description}</small>
      </div>`;
+
     container.appendChild(p);
     count++;
    });
@@ -565,21 +1039,27 @@ function updateCatalog(){
  }
 
  if(count===0){
-  container.textContent="No hay descubrimientos en esta categoría.";
+  container.textContent=
+  "No hay descubrimientos en esta categoría.";
  }
 }
+
+// CERRAR VENTANAS
 
 function closeModal(id){
  document.getElementById(id).classList.add("hidden");
 }
 
-// FINAL
+// DIARIO
 
 function say(text){
  document.getElementById("message").textContent=text;
 }
 
+// RESOLVER EL CASO
+
 function accuse(name){
+
  document.getElementById("game").classList.add("hidden");
  document.getElementById("ending").classList.remove("hidden");
 
@@ -587,20 +1067,29 @@ function accuse(name){
  const text=document.getElementById("endingText");
 
  if(name==="Sofia" && foundClues.length>=5 && foundPeople.length>=3){
+
   title.textContent="🎉 ¡CASO RESUELTO!";
+
   text.textContent=
-  "¡Enhorabuena, detective! Has descubierto que Sofía asesinó a Edward. Edward descubrió que ella robaba dinero de la empresa y pensaba denunciarla. Sofía utilizó veneno en el té. El botón dorado, la carta y las demás pruebas la delataron. Finalmente confesó el crimen.";
+  "¡Enhorabuena, detective! Has descubierto que Sofía asesinó a Edward. Edward descubrió que ella robaba dinero de la empresa y pensaba denunciarla. Sofía utilizó veneno en el té. El botón dorado, la carta y las demás pruebas la delataron. Finalmente confesó el crimen. ¡Has resuelto el misterio!";
+
  }else if(name==="Sofia"){
+
   title.textContent="⚠️ SOSPECHOSA CORRECTA";
+
   text.textContent=
   "Has acusado a Sofía, pero necesitas al menos cinco pistas y conocer a tres personas para convencer a la policía. Continúa investigando.";
+
  }else{
+
   title.textContent="❌ ACUSACIÓN EQUIVOCADA";
+
   text.textContent=
   "Has acusado a "+name+", pero no era el culpable. La verdadera asesina era Sofía. ¡Inténtalo de nuevo!";
  }
 }
 
 </script>
+
 </body>
 </html>
